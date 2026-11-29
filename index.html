@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AJS Dental — Stomatološka ordinacija, Ruma</title>
+<meta name="description" content="AJS Dental — stomatološka ordinacija u Rumi. Dr Stefan Jezdimirović. 15. Maja 1945 - 129, Ruma. +381 64 439 6598" />
+<meta name="theme-color" content="#F7F6F3" />
+<link rel="icon" type="image/png" href="assets/favicon.png" />
+<meta property="og:title" content="AJS Dental — Stomatološka ordinacija, Ruma" />
+<meta property="og:image" content="assets/ajs-dental-logo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Jost:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://unpkg.com/lenis@1.3.4/dist/lenis.css" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Dentist","name":"AJS Dental","telephone":"+381644396598","address":{"@type":"PostalAddress","streetAddress":"15. Maja 1945 - 129","addressLocality":"Ruma","postalCode":"22400","addressCountry":"RS"},"sameAs":["https://www.instagram.com/ajs_dental/"]}
+</script>
+<style>
+:root{
+  --bg:#F7F6F3; --bg-2:#EFEEE9; --bg-3:#E6E4DD;
+  --ink:#202A3A; --ink-2:#4A5462; --muted:#5B6472; --faint:#6E6A61;
+  --teal:#0E6A72; --teal-d:#0A4F55; --teal-l:#8FD0D4;
+  --sand:#B08A5E; --sand-d:#8A6740;
+  --line:rgba(32,42,58,.12); --line-2:rgba(32,42,58,.22);
+  --serif:Newsreader, Georgia, serif; --sans:Jost, system-ui, sans-serif; --mono:'JetBrains Mono', ui-monospace, monospace;
+  --ease:cubic-bezier(.22,.61,.36,1); --ease-io:cubic-bezier(.76,0,.24,1);
+  --gutter:clamp(20px,4vw,56px); --hd:72px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:var(--teal);text-decoration:none;transition:color .25s var(--ease),border-color .25s var(--ease),background-color .25s var(--ease)}
+a:hover{color:var(--teal-d)}
+button{font:inherit;color:inherit}
+::selection{background:var(--teal);color:var(--bg)}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:2px}
+h1,h2,h3{text-wrap:balance;font-weight:300}
+p{text-wrap:pretty}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:2px}
+.skip:focus{top:12px;color:var(--bg)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.wrap{max-width:1280px;margin:0 auto;padding-left:var(--gutter);padding-right:var(--gutter)}
+.mono{font-family:var(--mono)}
+.eyebrow{margin:0 0 20px;font-family:var(--mono);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor;opacity:.6}
+.eyebrow .n{color:var(--sand-d)}
+.h2{margin:0;font-family:var(--serif);font-weight:300;font-size:clamp(40px,5.6vw,80px);line-height:1;letter-spacing:-.025em;color:var(--ink)}
+.h2 em{font-style:italic;color:var(--teal)}
+.lead{margin:0;font-family:var(--serif);font-weight:300;font-size:clamp(19px,1.8vw,23px);line-height:1.6;color:var(--ink-2)}
+.ph{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin:0 0 10px}
+.sec{padding-top:clamp(88px,11vw,170px)}
+.sec-head{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-end;justify-content:space-between}
+.note{margin:0;font-family:var(--mono);font-size:11px;line-height:1.9;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.line-in{overflow:hidden;display:block}
+
+/* Buttons */
+.btn{position:relative;display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 30px;background:var(--teal);color:var(--bg);font-size:13.5px;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;overflow:hidden;isolation:isolate;cursor:pointer;border:0}
+.btn::after{content:"";position:absolute;inset:0;background:var(--ink);border-radius:inherit;transform:translateY(101%);transition:transform .5s var(--ease-io);z-index:-1}
+.btn:hover{color:var(--bg)}
+.btn:hover::after{transform:translateY(0)}
+.btn svg{width:16px;height:16px;transition:transform .4s var(--ease)}
+.btn:hover svg{transform:translateX(4px)}
+.btn-ghost{display:inline-flex;align-items:center;min-height:52px;padding:0 6px;font-size:13.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);background:linear-gradient(currentColor,currentColor) 0 calc(100% - 12px)/100% 1px no-repeat;transition:background-size .45s var(--ease),color .25s}
+.btn-ghost:hover{color:var(--teal);background-size:0 1px;background-position:100% calc(100% - 12px)}
+.btn-out{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;font-size:13.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);border:1px solid var(--line-2);border-radius:999px}
+.btn-out:hover{color:var(--teal);border-color:var(--teal)}
+.magnetic{will-change:transform}
+
+/* Progress */
+#progress{position:fixed;left:0;top:0;height:2px;width:100%;background:var(--teal);transform-origin:0 50%;transform:scaleX(0);z-index:70}
+
+/* Header */
+header.site{position:fixed;top:0;left:0;right:0;z-index:50;transition:transform .5s var(--ease-io),background-color .4s,border-color .4s;border-bottom:1px solid transparent}
+header.site.scrolled{background:rgba(247,246,243,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+header.site.hide{transform:translateY(-100%)}
+body.menu-open header.site{transform:none}
+.hd{display:flex;align-items:center;gap:24px;justify-content:space-between;height:var(--hd)}
+.logo img{height:clamp(32px,4vw,40px);width:auto;mix-blend-mode:multiply}
+nav.desk{display:flex;align-items:center;gap:clamp(18px,2.4vw,34px)}
+nav.desk a:not(.btn){position:relative;font-size:13.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);padding:10px 0}
+nav.desk a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:1px;background:var(--teal);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
+nav.desk a:not(.btn):hover,nav.desk a.active{color:var(--teal)}
+nav.desk a:not(.btn):hover::after,nav.desk a.active::after{transform:scaleX(1);transform-origin:left}
+nav.desk .btn{min-height:46px;padding:0 24px;font-size:12.5px}
+#burger{display:none;background:transparent;border:1px solid var(--line-2);border-radius:999px;width:48px;height:48px;align-items:center;justify-content:center;cursor:pointer;position:relative}
+#burger span{position:absolute;width:18px;height:1.5px;background:var(--ink);transition:transform .4s var(--ease-io)}
+#burger span:first-child{transform:translateY(-3.5px)}
+#burger span:last-child{transform:translateY(3.5px)}
+body.menu-open #burger span:first-child{transform:rotate(45deg)}
+body.menu-open #burger span:last-child{transform:rotate(-45deg)}
+
+#mobilemenu{position:fixed;inset:0;z-index:45;background:var(--bg);padding:calc(var(--hd) + 24px) var(--gutter) 32px;display:flex;flex-direction:column;visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .7s var(--ease-io),visibility 0s .7s}
+body.menu-open #mobilemenu{visibility:visible;clip-path:inset(0 0 0 0);transition:clip-path .7s var(--ease-io),visibility 0s}
+#mobilemenu a.mm{font-family:var(--serif);font-weight:300;font-size:clamp(36px,10vw,56px);line-height:1.15;color:var(--ink);padding:6px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline}
+#mobilemenu a.mm small{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--sand-d)}
+#mobilemenu .mm-foot{margin-top:auto;display:flex;flex-direction:column;gap:14px}
+#mobilemenu .mm-foot .btn{justify-content:center}
+
+/* Hero */
+.hero{position:relative;padding-top:calc(var(--hd) + clamp(28px,5vw,72px));display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(32px,5vw,80px);align-items:end}
+.hero h1{margin:0;font-family:var(--serif);font-weight:300;font-size:clamp(48px,7.2vw,116px);line-height:.92;letter-spacing:-.035em;color:var(--ink)}
+.hero h1 em{font-style:italic;color:var(--teal)}
+.hero-sub{margin:clamp(28px,3.4vw,40px) 0 0;max-width:44ch;padding-left:22px;border-left:1px solid rgba(14,106,114,.35)}
+.hero-cta{margin-top:clamp(30px,4vw,46px);display:flex;flex-wrap:wrap;align-items:center;gap:18px 22px}
+.hero-meta{margin-top:clamp(36px,5vw,64px);display:flex;flex-wrap:wrap;gap:12px 36px;align-items:center}
+.phone-xl{font-family:var(--serif);font-size:clamp(22px,2.4vw,30px);color:var(--ink);border-bottom:1px solid rgba(14,106,114,.3);padding-bottom:2px}
+.phone-xl:hover{color:var(--teal);border-bottom-color:var(--teal)}
+.scroll-cue{display:inline-flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+.scroll-cue i{width:1px;height:38px;background:var(--line-2);position:relative;overflow:hidden}
+.scroll-cue i::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:var(--teal);animation:cue 2.2s var(--ease-io) infinite}
+@keyframes cue{to{top:100%}}
+.hero-vis{position:relative}
+.hero-badge{position:absolute;left:clamp(-40px,-3vw,-20px);bottom:clamp(28px,4vw,56px);z-index:2;width:clamp(112px,11vw,148px);aspect-ratio:1;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center}
+.hero-badge svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 22s linear infinite}
+.hero-badge text{font-family:var(--mono);font-size:8.6px;letter-spacing:.24em;fill:var(--teal-l);text-transform:uppercase}
+.hero-badge .tooth{width:34%;height:34%;position:static;animation:none;color:var(--bg)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Image placeholders */
+.slot{position:relative;overflow:hidden;background:var(--bg-3);border-radius:4px}
+.slot .fill{position:absolute;inset:-12% 0;background:
+  radial-gradient(120% 80% at 80% 10%,rgba(143,208,212,.38),transparent 60%),
+  radial-gradient(90% 70% at 10% 100%,rgba(176,138,94,.22),transparent 60%),
+  repeating-linear-gradient(135deg,rgba(32,42,58,.045) 0 1px,transparent 1px 10px),var(--bg-3)}
+.slot .mark{position:absolute;right:22px;top:22px;width:44px;height:44px;color:rgba(14,106,114,.55)}
+.slot .lab{position:absolute;left:18px;bottom:18px;right:18px;font-family:var(--mono);font-size:10.5px;line-height:1.7;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.slot .lab span{background:rgba(247,246,243,.9);padding:9px 12px;display:inline-block;border-radius:2px}
+.slot.dark{background:#1A2330}
+.slot.dark .fill{background:radial-gradient(120% 80% at 80% 10%,rgba(14,106,114,.55),transparent 60%),repeating-linear-gradient(135deg,rgba(255,255,255,.04) 0 1px,transparent 1px 10px),#1A2330}
+
+/* Info strip */
+.strip{margin-top:clamp(56px,8vw,110px);border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2);display:grid;grid-template-columns:repeat(3,1fr)}
+.strip > div{padding:clamp(24px,3vw,34px) clamp(20px,3vw,40px)}
+.strip > div + div{border-left:1px solid var(--line)}
+.strip > div:first-child{padding-left:0}
+.lbl{margin:0 0 10px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal)}
+.val{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(19px,1.7vw,22px);line-height:1.45;color:var(--ink)}
+.val a{color:inherit}
+.val a:hover{color:var(--teal)}
+.hours{margin:0;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+
+/* Marquee */
+.marquee{margin-top:clamp(72px,9vw,140px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:clamp(18px,2.4vw,30px) 0}
+.mq-track{display:flex;width:max-content}
+.mq-group{display:flex;align-items:center;gap:clamp(28px,4vw,56px);padding-right:clamp(28px,4vw,56px);font-family:var(--serif);font-weight:300;font-size:clamp(30px,4.4vw,64px);line-height:1;white-space:nowrap;color:var(--ink)}
+.mq-group em{color:var(--teal);font-style:italic}
+.mq-group svg{width:.5em;height:.5em;color:var(--sand)}
+
+/* About */
+.about{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(40px,6vw,110px);align-items:start}
+.statement{margin:0;font-family:var(--serif);font-weight:300;font-size:clamp(28px,3.4vw,48px);line-height:1.22;letter-spacing:-.015em;color:var(--ink)}
+.statement .w{opacity:.16}
+.about-grid{margin-top:clamp(48px,6vw,80px);display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,40px)}
+.about-grid > div{border-top:1px solid var(--line-2);padding-top:22px}
+.about-grid h3{margin:0 0 10px;font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.25}
+.about-grid p{margin:0;font-weight:300;color:var(--muted);line-height:1.7}
+.about-vis{position:sticky;top:calc(var(--hd) + 24px)}
+
+/* Process (horizontal) */
+.process{margin-top:clamp(88px,11vw,170px);background:var(--ink);color:var(--bg);overflow:hidden}
+.process .p-head{padding-top:clamp(72px,9vw,130px);display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:flex-end}
+.process .h2{color:var(--bg)}
+.process .h2 em{color:var(--teal-l)}
+.process .eyebrow{color:var(--teal-l)}
+.process .eyebrow .n{color:var(--sand)}
+.p-track{display:flex;gap:clamp(18px,2vw,28px);padding:clamp(48px,6vw,84px) var(--gutter) clamp(72px,9vw,130px);width:max-content}
+.process .p-head{padding-top:clamp(56px,7vh,110px)}
+.process .p-track{padding-top:clamp(32px,5vh,72px);padding-bottom:clamp(48px,7vh,110px)}
+.p-card{width:clamp(300px,30vw,420px);min-height:min(42vh,420px);border:1px solid rgba(247,246,243,.14);border-radius:6px;padding:clamp(24px,2.6vw,36px);display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(160deg,rgba(255,255,255,.04),transparent 60%)}
+.p-card .pn{font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(64px,7vw,104px);line-height:.9;color:var(--teal-l)}
+.p-card h3{margin:0 0 12px;font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.2vw,30px);line-height:1.2;color:var(--bg)}
+.p-card p{margin:0;font-weight:300;line-height:1.7;color:rgba(247,246,243,.72)}
+.p-card.cta{background:var(--teal);border-color:var(--teal)}
+.p-card.cta a{color:var(--bg);border-bottom:1px solid rgba(247,246,243,.5);align-self:flex-start;font-family:var(--mono);font-size:13px;letter-spacing:.1em;padding-bottom:4px}
+.p-card.cta a:hover{border-bottom-color:var(--bg)}
+
+/* Services (accordion + cursor preview) */
+.svc{margin-top:clamp(40px,5vw,72px);border-bottom:1px solid var(--line-2)}
+.svc-item{border-top:1px solid var(--line-2)}
+.svc-btn{width:100%;display:grid;grid-template-columns:64px 1fr auto 40px;align-items:center;gap:16px;padding:clamp(22px,2.8vw,34px) 0;background:none;border:0;text-align:left;cursor:pointer;min-height:64px}
+.svc-no{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--sand-d)}
+.svc-name{font-family:var(--serif);font-weight:300;font-size:clamp(26px,3.4vw,46px);line-height:1.1;letter-spacing:-.015em;color:var(--ink);transition:transform .5s var(--ease),color .3s}
+.svc-tag{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.svc-ic{width:40px;height:40px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;transition:transform .5s var(--ease-io),background-color .3s,border-color .3s,color .3s}
+.svc-ic svg{width:14px;height:14px}
+.svc-btn:hover .svc-name,.svc-item.open .svc-name{transform:translateX(14px);color:var(--teal)}
+.svc-item.open .svc-ic{transform:rotate(45deg);background:var(--teal);border-color:var(--teal);color:var(--bg)}
+.svc-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease-io)}
+.svc-item.open .svc-panel{grid-template-rows:1fr}
+.svc-panel > div{overflow:hidden}
+.svc-panel p{margin:0;padding:0 0 clamp(24px,3vw,34px) 80px;max-width:62ch;font-weight:300;font-size:16.5px;line-height:1.75;color:var(--muted);opacity:0;transform:translateY(-6px);transition:opacity .4s,transform .5s var(--ease)}
+.svc-item.open .svc-panel p{opacity:1;transform:none;transition-delay:.12s}
+.svc-cursor{position:fixed;left:0;top:0;z-index:40;width:260px;height:190px;pointer-events:none;border-radius:6px;overflow:hidden;transform:translate(-50%,-50%) scale(0);display:none}
+.svc-cursor .reel{position:absolute;inset:0;transition:transform .55s var(--ease-io)}
+.svc-cursor .frame{height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:20px;color:var(--bg)}
+.svc-cursor .frame b{font-family:var(--serif);font-style:italic;font-weight:300;font-size:64px;line-height:.9}
+.svc-cursor .frame span{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.svc-dot{position:fixed;left:0;top:0;z-index:41;width:76px;height:76px;border-radius:50%;background:var(--ink);color:var(--bg);display:none;place-items:center;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;pointer-events:none;transform:translate(-50%,-50%) scale(0)}
+@media (hover:hover) and (pointer:fine){.svc-cursor{display:block}.svc-dot{display:grid}}
+
+.svc-band{margin-top:clamp(40px,5vw,64px);display:grid;grid-template-columns:1fr 1fr 1fr;gap:clamp(14px,2vw,24px)}
+.svc-call{background:var(--ink);border-radius:4px;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(22px,2.6vw,32px);aspect-ratio:4/3}
+.svc-call p{margin:0;font-family:var(--serif);font-weight:300;font-size:clamp(21px,2.2vw,27px);line-height:1.35;color:var(--bg)}
+.svc-call a{font-family:var(--mono);font-size:13px;letter-spacing:.1em;color:var(--teal-l);border-bottom:1px solid rgba(143,208,212,.4);align-self:flex-start;padding-bottom:4px}
+.svc-call a:hover{color:var(--bg);border-bottom-color:var(--bg)}
+
+/* Doctor */
+.doc{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(40px,6vw,110px);align-items:start}
+.doc-name{font-size:clamp(44px,6vw,92px)}
+.stack{margin-top:clamp(28px,3.4vw,44px);display:flex;flex-direction:column;max-width:56ch}
+.stack > div{padding:clamp(20px,2.4vw,28px) 0;border-top:1px solid var(--line)}
+.creds{margin-top:clamp(24px,3vw,36px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,22px)}
+.creds > div{border:1px solid var(--line);border-radius:4px;padding:20px 22px;transition:border-color .3s,transform .5s var(--ease)}
+.creds > div:hover{border-color:var(--teal);transform:translateY(-3px)}
+.creds p.t{margin:8px 0 0;font-family:var(--serif);font-size:18px;line-height:1.5;color:var(--ink-2)}
+
+/* Reviews */
+.rev{margin-top:clamp(40px,5vw,64px);display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,24px)}
+.rev article{background:#fff;border:1px solid var(--line);border-radius:6px;padding:clamp(24px,2.6vw,34px);display:flex;flex-direction:column;gap:18px;min-height:260px;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.rev article:hover{transform:translateY(-4px);box-shadow:0 24px 48px -28px rgba(32,42,58,.35)}
+.rev .q{font-family:var(--serif);font-size:64px;line-height:.5;color:var(--sand);height:28px}
+.rev p.t{margin:0;flex:1;font-family:var(--serif);font-weight:300;font-size:clamp(19px,1.7vw,22px);line-height:1.55;color:var(--ink-2)}
+.stars{display:flex;gap:3px;color:var(--sand)}
+.stars svg{width:14px;height:14px}
+
+/* Gallery (hover expand) */
+.band{margin-top:clamp(88px,11vw,170px);background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.band-in{padding-top:clamp(72px,9vw,130px);padding-bottom:clamp(72px,9vw,130px)}
+.gx{margin-top:clamp(36px,4.6vw,60px);display:flex;gap:10px;height:clamp(380px,46vw,560px)}
+.gx-p{position:relative;flex:1;min-width:0;border-radius:6px;overflow:hidden;cursor:pointer;transition:flex .8s var(--ease-io);border:0;padding:0;background:none;text-align:left}
+.gx-p.on{flex:4}
+.gx-p .slot{position:absolute;inset:0;border-radius:0}
+.gx-p .vt{position:absolute;left:50%;bottom:22px;transform:translateX(-50%) rotate(180deg);writing-mode:vertical-rl;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);white-space:nowrap;transition:opacity .4s}
+.gx-p.on .vt{opacity:0}
+.gx-p .cap{position:absolute;left:22px;right:22px;bottom:22px;opacity:0;transform:translateY(10px);transition:opacity .4s,transform .6s var(--ease)}
+.gx-p.on .cap{opacity:1;transform:none;transition-delay:.25s}
+.gx-p .cap span{display:inline-block;background:rgba(247,246,243,.92);padding:10px 14px;border-radius:2px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+
+/* FAQ */
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(40px,6vw,110px);align-items:start}
+.faq-list{border-bottom:1px solid var(--line-2)}
+.faq-item{border-top:1px solid var(--line-2)}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 0;background:none;border:0;text-align:left;cursor:pointer;font-family:var(--serif);font-weight:400;font-size:clamp(20px,1.9vw,25px);line-height:1.3;color:var(--ink);min-height:64px}
+.faq-q:hover{color:var(--teal)}
+.faq-q .pm{flex:0 0 auto;width:20px;height:20px;position:relative}
+.faq-q .pm::before,.faq-q .pm::after{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;background:currentColor;transition:transform .45s var(--ease-io)}
+.faq-q .pm::after{transform:rotate(90deg)}
+.faq-item.open .faq-q .pm::after{transform:rotate(0)}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease-io)}
+.faq-item.open .faq-a{grid-template-rows:1fr}
+.faq-a > div{overflow:hidden}
+.faq-a p{margin:0;padding:0 40px 26px 0;font-weight:300;line-height:1.75;color:var(--muted);max-width:62ch}
+
+/* Contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,100px);align-items:stretch;padding-bottom:clamp(72px,9vw,130px)}
+.big-cta{font-size:clamp(52px,8vw,124px);line-height:.92}
+.kv{margin-top:clamp(32px,4vw,52px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,3vw,36px)}
+.kv .val{font-size:clamp(20px,1.9vw,24px)}
+.map{position:relative;min-height:440px;border-radius:6px;overflow:hidden;border:1px solid var(--line);background:var(--bg-3)}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(.85) contrast(1.05) sepia(.08)}
+.map .pin{position:absolute;left:16px;bottom:16px;background:var(--bg);border-radius:4px;padding:16px 18px;box-shadow:0 12px 32px -16px rgba(32,42,58,.4)}
+.map .pin a{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase}
+
+/* Footer */
+footer.site{background:var(--bg-2);border-top:1px solid var(--line);overflow:hidden}
+.ft{padding-top:clamp(56px,6vw,88px);display:flex;flex-wrap:wrap;gap:clamp(28px,4vw,64px);justify-content:space-between}
+.ft img{height:38px;width:auto;mix-blend-mode:multiply}
+.ft .list{display:flex;flex-direction:column;gap:6px}
+.ft .list a{font-size:15.5px;color:var(--ink);padding:4px 0}
+.ft .list a:hover{color:var(--teal)}
+.ft-word{margin:clamp(48px,6vw,80px) 0 0;font-family:var(--serif);font-weight:300;font-size:clamp(72px,17vw,260px);line-height:.8;letter-spacing:-.05em;color:var(--ink);white-space:nowrap;text-align:center}
+.ft-word em{color:var(--teal);font-style:italic}
+.ft-base{border-top:1px solid var(--line);margin-top:clamp(24px,3vw,40px);padding:20px 0 clamp(24px,3vw,36px);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+.ft-base p{margin:0;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.totop{background:none;border:0;cursor:pointer;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);padding:0}
+.totop:hover{color:var(--teal)}
+
+/* Sticky mobile CTA */
+#stickycta{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;background:rgba(247,246,243,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:999px;padding:6px;gap:6px;box-shadow:0 18px 40px -20px rgba(32,42,58,.45);transform:translateY(140%);transition:transform .6s var(--ease-io)}
+#stickycta.show{transform:none}
+body.menu-open #stickycta{transform:translateY(140%)}
+#stickycta a{flex:1;text-align:center;min-height:48px;display:grid;place-items:center;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;border-radius:999px}
+#stickycta a.p{background:var(--teal);color:var(--bg)}
+#stickycta a.s{color:var(--ink)}
+
+/* Responsive */
+@media (max-width:1023px){
+  .hero{grid-template-columns:1fr}
+  .hero-vis{max-width:560px}
+  .about,.doc,.faq,.contact{grid-template-columns:1fr}
+  .about-vis{position:relative;top:0;max-width:520px}
+  .about-grid{grid-template-columns:1fr}
+  .svc-band{grid-template-columns:1fr 1fr}
+  .svc-band .svc-call{grid-column:1/-1;aspect-ratio:auto;gap:28px}
+  .rev{grid-template-columns:1fr}
+  .gx{flex-direction:column;height:auto}
+  .gx-p{flex:none;height:72px;transition:height .7s var(--ease-io)}
+  .gx-p.on{flex:none;height:min(78vw,440px)}
+  .gx-p .vt{writing-mode:horizontal-tb;transform:none;left:20px;bottom:auto;top:50%;margin-top:-8px}
+  .gx-p.on .vt{opacity:0}
+}
+@media (max-width:899px){
+  :root{--hd:64px}
+  nav.desk{display:none}
+  #burger{display:flex}
+  #stickycta{display:flex}
+  .ft-base{padding-bottom:96px}
+  .strip{grid-template-columns:1fr}
+  .strip > div{padding-left:0;padding-right:0}
+  .strip > div + div{border-left:0;border-top:1px solid var(--line)}
+  .svc-btn{grid-template-columns:44px 1fr 40px}
+  .svc-tag{display:none}
+  .svc-panel p{padding-left:60px}
+  .hero-badge{left:auto;right:16px;bottom:-28px}
+  .p-track{flex-direction:column;width:auto}
+  .p-card{width:auto;min-height:0;gap:36px}
+  .kv,.creds{grid-template-columns:1fr}
+  .map{min-height:340px}
+}
+@media (max-width:560px){
+  .svc-band{grid-template-columns:1fr}
+  .svc-panel p{padding-left:0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .statement .w{opacity:1}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Preskoči na sadržaj</a>
+<div id="progress" aria-hidden="true"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="tooth" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" d="M12 4.2c-1.9 0-3-.9-4.9-.9C4.6 3.3 3 5 3 7.6c0 2.3.9 3.9 1.5 6.2.7 2.7.9 7.4 2.9 7.4 1.9 0 1.7-5 4.6-5s2.7 5 4.6 5c2 0 2.2-4.7 2.9-7.4.6-2.3 1.5-3.9 1.5-6.2 0-2.6-1.6-4.3-4.1-4.3-1.9 0-3 .9-4.9.9z"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.8l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 17l-5.8 3.3 1.4-6.4-4.9-4.4 6.5-.7z"/></symbol>
+</svg>
+
+<header class="site" id="hd">
+  <div class="wrap hd">
+    <a href="#pocetna" class="logo" aria-label="AJS Dental — početna"><img src="assets/ajs-dental-logo.png" alt="AJS Dental" width="98" height="40" /></a>
+    <nav class="desk" aria-label="Glavna navigacija">
+      <a href="#o-nama">O nama</a>
+      <a href="#usluge">Usluge</a>
+      <a href="#doktor">Dr Jezdimirović</a>
+      <a href="#pitanja">Pitanja</a>
+      <a href="#kontakt">Kontakt</a>
+      <a href="#kontakt" class="btn magnetic">Zakažite termin</a>
+    </nav>
+    <button type="button" id="burger" aria-label="Otvori meni" aria-expanded="false" aria-controls="mobilemenu"><span></span><span></span></button>
+  </div>
+</header>
+
+<div id="mobilemenu" aria-hidden="true">
+  <a class="mm" href="#o-nama">O nama</a>
+  <a class="mm" href="#usluge">Usluge</a>
+  <a class="mm" href="#doktor">Dr Jezdimirović</a>
+  <a class="mm" href="#pitanja">Pitanja</a>
+  <a class="mm" href="#kontakt">Kontakt</a>
+  <div class="mm-foot">
+    <a href="tel:+381644396598" class="btn">Pozovite +381 64 439 6598</a>
+    <a href="https://www.instagram.com/ajs_dental/" target="_blank" rel="noopener" class="btn-out" style="justify-content:center">Instagram @ajs_dental</a>
+  </div>
+</div>
+
+<main id="main">
+
+<!-- HERO -->
+<section id="pocetna" class="wrap hero">
+  <div class="hero-copy">
+    <p class="eyebrow" data-hero>Stomatološka ordinacija · Ruma</p>
+    <h1 id="hero-title"><span class="line-in">Znate cenu</span> <span class="line-in">pre prve</span> <span class="line-in"><em>intervencije.</em></span></h1>
+    <div class="hero-sub" data-hero>
+      <p class="lead">Posle pregleda dobijate <strong style="font-weight:400;color:var(--ink)">plan terapije sa cenom za svaki korak</strong>, pre nego što bilo šta počne. Bez skrivenih troškova i bez iznenađenja na kraju, u ordinaciji dr Stefana Jezdimirovića u Rumi.</p>
+      <p class="ph" style="margin:12px 0 0">[Tekst za potvrdu sa ordinacijom]</p>
+    </div>
+    <div class="hero-cta" data-hero>
+      <a href="#kontakt" class="btn magnetic">Zakažite termin <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a href="#o-nama" class="btn-ghost">Upoznajte ordinaciju</a>
+    </div>
+    <div class="hero-meta" data-hero>
+      <a href="tel:+381644396598" class="phone-xl">+381 64 439 6598</a>
+      <span class="scroll-cue" aria-hidden="true"><i></i>Skrolujte</span>
+    </div>
+  </div>
+  <div class="hero-vis">
+    <div class="slot" id="hero-img" style="aspect-ratio:4/5">
+      <div class="fill" data-parallax="8"></div>
+      <svg class="mark" aria-hidden="true"><use href="#tooth"/></svg>
+      <p class="lab"><span>[Hero fotografija — zameniti fotografijom ordinacije]</span></p>
+    </div>
+    <div class="hero-badge" aria-hidden="true">
+      <svg viewBox="0 0 100 100"><defs><path id="circ" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><text><textPath href="#circ">AJS Dental · Ruma · Dr Jezdimirović ·</textPath></text></svg>
+      <svg class="tooth"><use href="#tooth"/></svg>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" aria-label="Osnovne informacije">
+  <div class="strip" data-stagger>
+    <div><p class="lbl">Lokacija</p><p class="val">15. Maja 1945 - 129,<br />22400 Ruma</p></div>
+    <div><p class="lbl">Telefon</p><p class="val"><a href="tel:+381644396598">+381 64 439 6598</a></p></div>
+    <div><p class="lbl">Radno vreme</p><p class="hours">[Radno vreme — dopuniti]</p></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="mq-track">
+    <div class="mq-group"><span>Preventiva</span><svg><use href="#tooth"/></svg><em>Estetika</em><svg><use href="#tooth"/></svg><span>Protetika</span><svg><use href="#tooth"/></svg><em>Endodoncija</em><svg><use href="#tooth"/></svg><span>Oralna hirurgija</span><svg><use href="#tooth"/></svg></div>
+    <div class="mq-group"><span>Preventiva</span><svg><use href="#tooth"/></svg><em>Estetika</em><svg><use href="#tooth"/></svg><span>Protetika</span><svg><use href="#tooth"/></svg><em>Endodoncija</em><svg><use href="#tooth"/></svg><span>Oralna hirurgija</span><svg><use href="#tooth"/></svg></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="o-nama" class="wrap sec">
+  <div class="about">
+    <div class="about-vis">
+      <div class="slot" style="aspect-ratio:3/4" data-clip>
+        <div class="fill" data-parallax="10"></div>
+        <svg class="mark" aria-hidden="true"><use href="#tooth"/></svg>
+        <p class="lab"><span>[Fotografija ordinacije]</span></p>
+      </div>
+    </div>
+    <div>
+      <p class="eyebrow"><span class="n">01</span> O ordinaciji</p>
+      <p class="statement" id="statement">Verujemo da dobar stomatolog najpre sluša. Svaki pregled počinje razgovorom, svaki plan terapije objašnjavamo jasno, a svaki tretman radimo mirno i precizno — da biste u ordinaciju dolazili bez straha.</p>
+      <p class="ph" style="margin-top:16px">[Tekst za potvrdu sa ordinacijom]</p>
+      <div class="about-grid" data-stagger>
+        <div><h3>Razgovor pre terapije</h3><p>Plan lečenja dobijate objašnjen korak po korak, sa opcijama i okvirnim trajanjem.</p></div>
+        <div><h3>Mirna atmosfera</h3><p>Termini su planirani tako da imate dovoljno vremena — bez čekanja i žurbe.</p></div>
+        <div><h3>Lokalno, u Rumi</h3><p>Ordinacija u ulici 15. Maja 1945, lako dostupna iz celog grada.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="proces" aria-labelledby="proces-h">
+  <div class="wrap p-head">
+    <div>
+      <p class="eyebrow"><span class="n">02</span> Kako izgleda dolazak</p>
+      <h2 class="h2" id="proces-h">Od prvog poziva <em>do osmeha.</em></h2>
+    </div>
+    <p class="lead" style="color:rgba(247,246,243,.72);max-width:36ch">Četiri jednostavna koraka — bez iznenađenja i nejasnoća.</p>
+  </div>
+  <div class="p-track" id="p-track">
+    <article class="p-card"><span class="pn">01</span><div><h3>Poziv ili poruka</h3><p>Zakažite termin telefonom ili porukom na Instagramu. Dogovaramo vreme koje vama odgovara.</p></div></article>
+    <article class="p-card"><span class="pn">02</span><div><h3>Pregled i razgovor</h3><p>Detaljan pregled, razgovor o vašim željama i eventualnim tegobama.</p></div></article>
+    <article class="p-card"><span class="pn">03</span><div><h3>Plan terapije</h3><p>Dobijate jasan plan — šta je potrebno, kojim redom i koliko traje.</p></div></article>
+    <article class="p-card"><span class="pn">04</span><div><h3>Terapija i kontrola</h3><p>Pažljiv rad, a zatim redovne kontrole kako bi rezultat trajao.</p></div></article>
+    <article class="p-card cta"><span class="pn" style="color:var(--bg)">→</span><div><h3>Spremni za prvi korak?</h3><p style="color:rgba(247,246,243,.85);margin-bottom:24px">Pozovite ordinaciju i zakažite pregled.</p><a href="tel:+381644396598">+381 64 439 6598</a></div></article>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="usluge" class="wrap sec">
+  <div class="sec-head">
+    <div>
+      <p class="eyebrow"><span class="n">03</span> Usluge</p>
+      <h2 class="h2">Sve za zdrav <em>osmeh,</em><br />na jednom mestu.</h2>
+    </div>
+    <p class="note" style="max-width:34ch">Predlog liste usluga — potvrditi sa ordinacijom</p>
+  </div>
+
+  <div class="svc" id="svc">
+    <div class="svc-item"><button class="svc-btn" aria-expanded="false" aria-controls="sp1" id="sb1" data-i="0"><span class="svc-no">01</span><span class="svc-name">Preventiva i pregledi</span><span class="svc-tag">Redovna nega</span><span class="svc-ic" aria-hidden="true"><svg><use href="#plus"/></svg></span></button>
+      <div class="svc-panel" id="sp1" role="region" aria-labelledby="sb1"><div><p>Kontrolni pregledi, uklanjanje kamenca i poliranje, uz savete za svakodnevnu negu zuba i desni.</p></div></div></div>
+    <div class="svc-item"><button class="svc-btn" aria-expanded="false" aria-controls="sp2" id="sb2" data-i="1"><span class="svc-no">02</span><span class="svc-name">Konzervativna stomatologija</span><span class="svc-tag">Lečenje karijesa</span><span class="svc-ic" aria-hidden="true"><svg><use href="#plus"/></svg></span></button>
+      <div class="svc-panel" id="sp2" role="region" aria-labelledby="sb2"><div><p>Lečenje karijesa i estetske ispune u boji zuba koje se ne razlikuju od prirodnog zuba.</p></div></div></div>
+    <div class="svc-item"><button class="svc-btn" aria-expanded="false" aria-controls="sp3" id="sb3" data-i="2"><span class="svc-no">03</span><span class="svc-name">Endodoncija</span><span class="svc-tag">Lečenje kanala</span><span class="svc-ic" aria-hidden="true"><svg><use href="#plus"/></svg></span></button>
+      <div class="svc-panel" id="sp3" role="region" aria-labelledby="sb3"><div><p>Lečenje kanala korena kako bi se sačuvao prirodni zub i otklonio bol.</p></div></div></div>
+    <div class="svc-item"><button class="svc-btn" aria-expanded="false" aria-controls="sp4" id="sb4" data-i="3"><span class="svc-no">04</span><span class="svc-name">Protetika</span><span class="svc-tag">Krunice i mostovi</span><span class="svc-ic" aria-hidden="true"><svg><use href="#plus"/></svg></span></button>
+      <div class="svc-panel" id="sp4" role="region" aria-labelledby="sb4"><div><p>Krunice, mostovi i proteze — nadoknada izgubljenih zuba za funkciju i estetiku.</p></div></div></div>
+    <div class="svc-item"><button class="svc-btn" aria-expanded="false" aria-controls="sp5" id="sb5" data-i="4"><span class="svc-no">05</span><span class="svc-name">Estetska stomatologija</span><span class="svc-tag">Izbeljivanje</span><span class="svc-ic" aria-hidden="true"><svg><use href="#plus"/></svg></span></button>
+      <div class="svc-panel" id="sp5" role="region" aria-labelledby="sb5"><div><p>Izbeljivanje zuba i estetske korekcije za prirodan, svetliji osmeh.</p></div></div></div>
+    <div class="svc-item"><button class="svc-btn" aria-expanded="false" aria-controls="sp6" id="sb6" data-i="5"><span class="svc-no">06</span><span class="svc-name">Oralna hirurgija</span><span class="svc-tag">Vađenje zuba</span><span class="svc-ic" aria-hidden="true"><svg><use href="#plus"/></svg></span></button>
+      <div class="svc-panel" id="sp6" role="region" aria-labelledby="sb6"><div><p>Vađenje zuba i manje hirurške intervencije, uz pažljivu anesteziju i jasna uputstva za oporavak.</p></div></div></div>
+  </div>
+
+  <div class="svc-band" data-stagger>
+    <div class="slot dark" style="aspect-ratio:4/3"><div class="fill"></div><svg class="mark" style="color:rgba(143,208,212,.6)" aria-hidden="true"><use href="#tooth"/></svg><p class="lab"><span>[Fotografija — tretman]</span></p></div>
+    <div class="slot" style="aspect-ratio:4/3"><div class="fill"></div><svg class="mark" aria-hidden="true"><use href="#tooth"/></svg><p class="lab"><span>[Fotografija — detalj opreme]</span></p></div>
+    <div class="svc-call"><p>Niste sigurni koja vam usluga treba? Pozovite — zajedno ćemo odrediti prvi korak.</p><a href="tel:+381644396598">+381 64 439 6598</a></div>
+  </div>
+</section>
+
+<!-- cursor preview for services (desktop) -->
+<div class="svc-cursor" id="svc-cursor" aria-hidden="true">
+  <div class="reel" id="svc-reel">
+    <div class="frame" style="background:linear-gradient(150deg,#0E6A72,#0A4F55)"><b>01</b><span>[Foto — preventiva]</span></div>
+    <div class="frame" style="background:linear-gradient(150deg,#202A3A,#2E3B50)"><b>02</b><span>[Foto — konzervativa]</span></div>
+    <div class="frame" style="background:linear-gradient(150deg,#8A6740,#B08A5E)"><b>03</b><span>[Foto — endodoncija]</span></div>
+    <div class="frame" style="background:linear-gradient(150deg,#0A4F55,#202A3A)"><b>04</b><span>[Foto — protetika]</span></div>
+    <div class="frame" style="background:linear-gradient(150deg,#3C7F86,#0E6A72)"><b>05</b><span>[Foto — estetika]</span></div>
+    <div class="frame" style="background:linear-gradient(150deg,#2E3B50,#8A6740)"><b>06</b><span>[Foto — hirurgija]</span></div>
+  </div>
+</div>
+<div class="svc-dot" id="svc-dot" aria-hidden="true">Više</div>
+
+<!-- DOCTOR -->
+<section id="doktor" class="wrap sec">
+  <div class="doc">
+    <div>
+      <div class="slot" style="aspect-ratio:4/5" data-clip>
+        <div class="fill" data-parallax="10"></div>
+        <svg class="mark" aria-hidden="true"><use href="#tooth"/></svg>
+        <p class="lab"><span>[Fotografija dr Stefana Jezdimirovića]</span></p>
+      </div>
+      <p class="ph" style="margin:16px 0 0">Dr Stefan Jezdimirović / AJS Dental, Ruma</p>
+    </div>
+    <div>
+      <p class="eyebrow"><span class="n">04</span> Stomatolog</p>
+      <h2 class="h2 doc-name" data-split>Dr Stefan <em>Jezdimirović</em></h2>
+      <div class="stack" data-stagger>
+        <div><p class="ph">[Biografija]</p><p class="lead">Kratka biografija — školovanje, početak rada i osnivanje ordinacije.</p></div>
+        <div><p class="ph">[Obrazovanje]</p><p class="lead">Fakultet, godina, dodatne edukacije — dopuniti potvrđenim podacima.</p></div>
+        <div><p class="ph">[Pristup stomatologiji]</p><p class="lead">Lični stav o radu sa pacijentima, u prvom licu.</p></div>
+      </div>
+      <p class="lbl" style="margin-top:clamp(32px,4vw,48px)">Stručno usavršavanje</p>
+      <div class="creds" data-stagger>
+        <div><p class="ph" style="margin:0">[Sertifikat 1]</p><p class="t">Naziv edukacije, ustanova, godina.</p></div>
+        <div><p class="ph" style="margin:0">[Sertifikat 2]</p><p class="t">Naziv edukacije, ustanova, godina.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="wrap sec" aria-labelledby="rev-h">
+  <div class="sec-head">
+    <div>
+      <p class="eyebrow"><span class="n">05</span> Pacijenti</p>
+      <h2 class="h2" id="rev-h">Iskustva <em>pacijenata</em></h2>
+    </div>
+    <p class="note" style="max-width:30ch">[Recenzije — dodati stvarne, uz dozvolu pacijenata]</p>
+  </div>
+  <div class="rev" data-stagger>
+    <article><span class="q" aria-hidden="true">&ldquo;</span><p class="t">Prostor za stvarnu recenziju pacijenta.</p><div><div class="stars" aria-hidden="true"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div><p class="ph" style="margin:10px 0 0">[Recenzija 1 — ime pacijenta]</p></div></article>
+    <article><span class="q" aria-hidden="true">&ldquo;</span><p class="t">Prostor za stvarnu recenziju pacijenta.</p><div><div class="stars" aria-hidden="true"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div><p class="ph" style="margin:10px 0 0">[Recenzija 2 — ime pacijenta]</p></div></article>
+    <article><span class="q" aria-hidden="true">&ldquo;</span><p class="t">Prostor za stvarnu recenziju pacijenta.</p><div><div class="stars" aria-hidden="true"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div><p class="ph" style="margin:10px 0 0">[Recenzija 3 — ime pacijenta]</p></div></article>
+  </div>
+</section>
+
+<!-- INSTAGRAM / GALLERY -->
+<section class="band" aria-labelledby="ig-h">
+  <div class="wrap band-in">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">@ajs_dental</p>
+        <h2 class="h2" id="ig-h">AJS Dental <em>na Instagramu</em></h2>
+      </div>
+      <a href="https://www.instagram.com/ajs_dental/" target="_blank" rel="noopener" class="btn-out">Pogledajte Instagram &nbsp;→</a>
+    </div>
+    <div class="gx" id="gx">
+      <button type="button" class="gx-p on" aria-pressed="true" aria-label="Instagram fotografija 1"><div class="slot"><div class="fill"></div></div><span class="vt">Ordinacija</span><span class="cap"><span>[Instagram foto 1]</span></span></button>
+      <button type="button" class="gx-p" aria-pressed="false" aria-label="Instagram fotografija 2"><div class="slot dark"><div class="fill"></div></div><span class="vt" style="color:var(--bg)">Tim</span><span class="cap"><span>[Instagram foto 2]</span></span></button>
+      <button type="button" class="gx-p" aria-pressed="false" aria-label="Instagram fotografija 3"><div class="slot"><div class="fill"></div></div><span class="vt">Pre i posle</span><span class="cap"><span>[Instagram foto 3]</span></span></button>
+      <button type="button" class="gx-p" aria-pressed="false" aria-label="Instagram fotografija 4"><div class="slot dark"><div class="fill"></div></div><span class="vt" style="color:var(--bg)">Oprema</span><span class="cap"><span>[Instagram foto 4]</span></span></button>
+      <button type="button" class="gx-p" aria-pressed="false" aria-label="Instagram fotografija 5"><div class="slot"><div class="fill"></div></div><span class="vt">Detalji</span><span class="cap"><span>[Instagram foto 5]</span></span></button>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="pitanja" class="wrap sec">
+  <div class="faq">
+    <div>
+      <p class="eyebrow"><span class="n">06</span> Česta pitanja</p>
+      <h2 class="h2">Pre nego što <em>dođete</em></h2>
+      <p class="lead" style="margin-top:24px;max-width:34ch">Imate drugo pitanje? Pozovite nas na <a href="tel:+381644396598">+381 64 439 6598</a>.</p>
+    </div>
+    <div class="faq-list" id="faq">
+      <div class="faq-item"><button class="faq-q" aria-expanded="false" aria-controls="fa1" id="fq1">Kako da zakažem termin?<span class="pm" aria-hidden="true"></span></button><div class="faq-a" id="fa1" role="region" aria-labelledby="fq1"><div><p>Najbrže telefonom na +381 64 439 6598, ili porukom na Instagramu @ajs_dental. Dogovorićemo termin koji vam odgovara.</p></div></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false" aria-controls="fa2" id="fq2">Šta da ponesem na prvi pregled?<span class="pm" aria-hidden="true"></span></button><div class="faq-a" id="fa2" role="region" aria-labelledby="fq2"><div><p>Ako imate ranije snimke zuba ili nalaze, ponesite ih. Recite nam i koje lekove redovno koristite i da li imate alergije.</p></div></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false" aria-controls="fa3" id="fq3">Plašim se stomatologa — šta da očekujem?<span class="pm" aria-hidden="true"></span></button><div class="faq-a" id="fa3" role="region" aria-labelledby="fq3"><div><p>Recite nam to odmah. Svaki korak objašnjavamo unapred, radimo polako i pravimo pauze kad god vam je potrebno.</p></div></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false" aria-controls="fa4" id="fq4">Gde se nalazi ordinacija?<span class="pm" aria-hidden="true"></span></button><div class="faq-a" id="fa4" role="region" aria-labelledby="fq4"><div><p>U ulici 15. Maja 1945 - 129, 22400 Ruma. Mapu i uputstva za dolazak naći ćete u odeljku Kontakt ispod.</p></div></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false" aria-controls="fa5" id="fq5">Koje je radno vreme?<span class="pm" aria-hidden="true"></span></button><div class="faq-a" id="fa5" role="region" aria-labelledby="fq5"><div><p>[Radno vreme — dopuniti]. Za tačan termin najbolje je da pozovete ordinaciju.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="kontakt" class="wrap sec">
+  <div class="contact">
+    <div>
+      <p class="eyebrow"><span class="n">07</span> Kontakt</p>
+      <h2 class="h2 big-cta" data-split>Zakažite <em>termin.</em></h2>
+      <div class="kv" data-stagger>
+        <div><p class="lbl">Telefon</p><p class="val"><a href="tel:+381644396598">+381 64 439 6598</a></p></div>
+        <div><p class="lbl">Adresa</p><p class="val">15. Maja 1945 - 129, Ruma</p></div>
+        <div><p class="lbl">Radno vreme</p><p class="hours">[Radno vreme — dopuniti]</p></div>
+        <div><p class="lbl">Instagram</p><p class="val"><a href="https://www.instagram.com/ajs_dental/" target="_blank" rel="noopener">@ajs_dental</a></p></div>
+      </div>
+      <div style="margin-top:clamp(36px,4vw,52px);display:flex;flex-wrap:wrap;gap:14px">
+        <a href="tel:+381644396598" class="btn magnetic">Pozovite ordinaciju <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href="https://www.instagram.com/ajs_dental/" target="_blank" rel="noopener" class="btn-out">Pišite na Instagramu</a>
+      </div>
+    </div>
+    <div class="map" data-clip>
+      <iframe title="Mapa — AJS Dental, 15. Maja 1945 - 129, Ruma" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=15.%20Maja%201945%20129%2C%2022400%20Ruma%2C%20Srbija&output=embed"></iframe>
+      <div class="pin"><p class="val" style="font-size:18px;margin:0 0 6px">15. Maja 1945 - 129<br />22400 Ruma</p><a href="https://www.google.com/maps/search/?api=1&query=15.%20Maja%201945%20129%2C%20Ruma" target="_blank" rel="noopener">Otvori u Google mapama →</a></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="ft">
+      <div style="flex:1 1 260px">
+        <img src="assets/ajs-dental-logo.png" alt="AJS Dental" width="93" height="38" />
+        <p style="margin:20px 0 0;font-size:15px;font-weight:300;line-height:1.8;color:var(--muted)">Dr Stefan Jezdimirović<br />15. Maja 1945 - 129, 22400 Ruma</p>
+      </div>
+      <div style="flex:0 1 200px">
+        <p class="lbl">Kontakt</p>
+        <div class="list">
+          <a href="tel:+381644396598">+381 64 439 6598</a>
+          <a href="https://www.instagram.com/ajs_dental/" target="_blank" rel="noopener">Instagram</a>
+          <p class="hours" style="margin-top:6px">[Radno vreme]</p>
+        </div>
+      </div>
+      <div style="flex:0 1 200px">
+        <p class="lbl">Navigacija</p>
+        <div class="list">
+          <a href="#o-nama">O nama</a>
+          <a href="#usluge">Usluge</a>
+          <a href="#doktor">Dr Jezdimirović</a>
+          <a href="#pitanja">Pitanja</a>
+          <a href="#kontakt">Kontakt</a>
+        </div>
+      </div>
+    </div>
+    <p class="ft-word" aria-hidden="true" data-split>AJS <em>Dental</em></p>
+    <div class="ft-base">
+      <p>© <span id="yr">2026</span> AJS Dental, Ruma</p>
+      <button type="button" class="totop" id="totop">Nazad na vrh ↑</button>
+    </div>
+  </div>
+</footer>
+
+<div id="stickycta">
+  <a href="tel:+381644396598" class="p">Pozovite</a>
+  <a href="#kontakt" class="s">Zakažite termin</a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://unpkg.com/lenis@1.3.4/dist/lenis.min.js"></script>
+<script>
+(function () {
+  var $ = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var hasGsap = typeof window.gsap !== 'undefined';
+  $('#yr').textContent = new Date().getFullYear();
+
+  /* ---------- Lenis smooth scroll ---------- */
+  var lenis = null;
+  if (!reduce && typeof window.Lenis !== 'undefined') {
+    lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 1, smoothWheel: true });
+    if (hasGsap && window.ScrollTrigger) {
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
+      gsap.ticker.lagSmoothing(0);
+    } else {
+      (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(0);
+    }
+  }
+  function headerOffset() { return -($('#hd').offsetHeight - 1); }
+  function goTo(target) {
+    if (lenis) lenis.scrollTo(target, { offset: target === 0 ? 0 : headerOffset(), duration: 1.4 });
+    else if (target === 0) window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    else window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY + headerOffset(), behavior: reduce ? 'auto' : 'smooth' });
+  }
+
+  /* ---------- Mobile menu ---------- */
+  var burger = $('#burger'), mm = $('#mobilemenu');
+  function setMenu(open) {
+    document.body.classList.toggle('menu-open', open);
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.setAttribute('aria-label', open ? 'Zatvori meni' : 'Otvori meni');
+    mm.setAttribute('aria-hidden', open ? 'false' : 'true');
+    if (lenis) open ? lenis.stop() : lenis.start();
+    if (open && hasGsap && !reduce) gsap.fromTo('#mobilemenu a.mm', { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .7, stagger: .06, ease: 'power3.out', delay: .2 });
+  }
+  burger.addEventListener('click', function () { setMenu(!document.body.classList.contains('menu-open')); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && document.body.classList.contains('menu-open')) { setMenu(false); burger.focus(); } });
+
+  /* ---------- Anchor links ---------- */
+  $$('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var id = a.getAttribute('href');
+      var t = id === '#pocetna' ? 0 : $(id);
+      if (t === null) return;
+      e.preventDefault();
+      if (document.body.classList.contains('menu-open')) setMenu(false);
+      goTo(t);
+      history.replaceState(null, '', id);
+    });
+  });
+  $('#totop').addEventListener('click', function () { goTo(0); });
+
+  /* ---------- Accordions (services + FAQ) ---------- */
+  function accordion(root, itemSel, btnSel) {
+    $$(itemSel, root).forEach(function (item) {
+      var btn = $(btnSel, item);
+      btn.addEventListener('click', function () {
+        var open = !item.classList.contains('open');
+        $$(itemSel, root).forEach(function (o) { o.classList.remove('open'); $(btnSel, o).setAttribute('aria-expanded', 'false'); });
+        item.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        setTimeout(function () { if (window.ScrollTrigger) ScrollTrigger.refresh(); }, 600);
+      });
+    });
+  }
+  accordion($('#svc'), '.svc-item', '.svc-btn');
+  accordion($('#faq'), '.faq-item', '.faq-q');
+
+  /* ---------- Hover-expand gallery ---------- */
+  var panels = $$('#gx .gx-p');
+  function activate(p) { panels.forEach(function (o) { o.classList.toggle('on', o === p); o.setAttribute('aria-pressed', o === p ? 'true' : 'false'); }); }
+  panels.forEach(function (p) {
+    p.addEventListener('click', function () { activate(p); });
+    p.addEventListener('focus', function () { activate(p); });
+    if (finePointer) p.addEventListener('mouseenter', function () { activate(p); });
+  });
+
+  /* ---------- Sticky mobile CTA + header state ---------- */
+  var hd = $('#hd'), sticky = $('#stickycta'), lastY = 0;
+  function onScroll(y) {
+    hd.classList.toggle('scrolled', y > 20);
+    var down = y > lastY && y > 400;
+    if (!document.body.classList.contains('menu-open')) hd.classList.toggle('hide', down);
+    sticky.classList.toggle('show', y > window.innerHeight * 0.6);
+    lastY = y;
+  }
+  if (lenis) lenis.on('scroll', function (e) { onScroll(e.scroll); });
+  else window.addEventListener('scroll', function () { onScroll(window.scrollY); }, { passive: true });
+  onScroll(window.scrollY);
+
+  /* ---------- Active nav link ---------- */
+  if ('IntersectionObserver' in window) {
+    var links = $$('nav.desk a:not(.btn)');
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (l) { l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id); });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    ['o-nama', 'usluge', 'doktor', 'pitanja', 'kontakt'].forEach(function (id) { io.observe(document.getElementById(id)); });
+  }
+
+  if (!hasGsap) return;
+  gsap.registerPlugin(ScrollTrigger);
+  if (window.SplitText) gsap.registerPlugin(SplitText);
+
+  /* ---------- Scroll progress ---------- */
+  gsap.to('#progress', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: .3 } });
+
+  /* ---------- Services: cursor-follow preview (adapted from 21st.dev) ---------- */
+  if (finePointer && !reduce) {
+    var box = $('#svc-cursor'), dot = $('#svc-dot'), reel = $('#svc-reel');
+    var bx = gsap.quickTo(box, 'x', { duration: .8, ease: 'power3' }), by = gsap.quickTo(box, 'y', { duration: .8, ease: 'power3' });
+    var dx = gsap.quickTo(dot, 'x', { duration: .45, ease: 'power3' }), dy = gsap.quickTo(dot, 'y', { duration: .45, ease: 'power3' });
+    gsap.set(box, { xPercent: 12, yPercent: -50, scale: 0 });
+    gsap.set(dot, { xPercent: -50, yPercent: -50, scale: 0 });
+    window.addEventListener('mousemove', function (e) { bx(e.clientX); by(e.clientY); dx(e.clientX); dy(e.clientY); });
+    var show = function (on) { gsap.to([box, dot], { scale: on ? 1 : 0, duration: on ? .45 : .3, ease: on ? 'power3.out' : 'power3.in', overwrite: 'auto' }); };
+    $$('#svc .svc-btn').forEach(function (b) {
+      var item = b.parentNode;
+      b.addEventListener('mouseenter', function () {
+        reel.style.transform = 'translateY(' + (-100 * +b.dataset.i) + '%)';
+        show(!item.classList.contains('open'));
+      });
+      b.addEventListener('mouseleave', function () { show(false); });
+      b.addEventListener('click', function () { show(!item.classList.contains('open')); });
+    });
+  }
+
+  /* ---------- Magnetic buttons ---------- */
+  if (finePointer && !reduce) {
+    $$('.magnetic').forEach(function (el) {
+      var mx = gsap.quickTo(el, 'x', { duration: .6, ease: 'elastic.out(1,.4)' }), my = gsap.quickTo(el, 'y', { duration: .6, ease: 'elastic.out(1,.4)' });
+      el.addEventListener('mousemove', function (e) { var r = el.getBoundingClientRect(); mx((e.clientX - r.left - r.width / 2) * .25); my((e.clientY - r.top - r.height / 2) * .35); });
+      el.addEventListener('mouseleave', function () { mx(0); my(0); });
+    });
+  }
+
+  var mm2 = gsap.matchMedia();
+  mm2.add({ motion: '(prefers-reduced-motion: no-preference)', desktop: '(min-width: 900px)' }, function (ctx) {
+    var c = ctx.conditions;
+    if (!c.motion) { $$('.statement .w').forEach(function (w) { w.style.opacity = 1; }); return; }
+
+    /* Hero intro */
+    var tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
+    var titleLines = $$('#hero-title .line-in');
+    if (window.SplitText) {
+      titleLines.forEach(function (l) {
+        var s = new SplitText(l, { type: 'words,chars', charsClass: 'ch' });
+        tl.from(s.chars, { yPercent: 110, duration: 1.1, stagger: .022 }, titleLines.indexOf(l) * .12 + .15);
+      });
+    } else {
+      tl.from(titleLines, { yPercent: 100, opacity: 0, duration: 1, stagger: .12 }, .15);
+    }
+    tl.from('#hero-img', { clipPath: 'inset(100% 0% 0% 0%)', duration: 1.4, ease: 'power4.inOut' }, 0)
+      .from('#hero-img .fill', { scale: 1.3, duration: 1.8, ease: 'power3.out' }, 0)
+      .from('[data-hero]', { y: 26, opacity: 0, duration: .9, stagger: .09 }, .55)
+      .from('.hero-badge', { scale: 0, rotate: -90, duration: 1, ease: 'back.out(1.6)' }, .9)
+      .from('#hd .hd', { y: -30, opacity: 0, duration: .8 }, .2);
+
+    /* Parallax fills */
+    $$('[data-parallax]').forEach(function (el) {
+      var amt = +el.dataset.parallax || 8;
+      gsap.fromTo(el, { yPercent: -amt }, { yPercent: amt, ease: 'none', scrollTrigger: { trigger: el.parentNode, start: 'top bottom', end: 'bottom top', scrub: true } });
+    });
+
+    /* Clip reveals */
+    $$('[data-clip]').forEach(function (el) {
+      gsap.from(el, { clipPath: 'inset(18% 12% 18% 12% round 6px)', duration: 1.4, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 85%' } });
+    });
+
+    /* Headings */
+    $$('.h2').forEach(function (h) {
+      if (h.closest('#proces')) return;
+      if (window.SplitText) {
+        var s = new SplitText(h, { type: 'lines', linesClass: 'ln', mask: 'lines' });
+        gsap.from(s.lines, { yPercent: 105, duration: 1.1, stagger: .1, ease: 'power4.out', scrollTrigger: { trigger: h, start: 'top 85%' } });
+      } else gsap.from(h, { y: 40, opacity: 0, duration: 1, scrollTrigger: { trigger: h, start: 'top 85%' } });
+    });
+    $$('.eyebrow:not([data-hero])').forEach(function (e) { gsap.from(e, { opacity: 0, x: -16, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: e, start: 'top 90%' } }); });
+
+    /* Staggered groups */
+    $$('[data-stagger]').forEach(function (g) {
+      gsap.from(g.children, { y: 36, opacity: 0, duration: .9, stagger: .1, ease: 'power3.out', scrollTrigger: { trigger: g, start: 'top 85%' } });
+    });
+    gsap.from('#svc .svc-item', { y: 30, opacity: 0, duration: .8, stagger: .07, ease: 'power3.out', scrollTrigger: { trigger: '#svc', start: 'top 85%' } });
+    gsap.from('#faq .faq-item', { y: 24, opacity: 0, duration: .8, stagger: .07, ease: 'power3.out', scrollTrigger: { trigger: '#faq', start: 'top 85%' } });
+    gsap.from('#gx .gx-p', { y: 60, opacity: 0, duration: 1, stagger: .08, ease: 'power3.out', scrollTrigger: { trigger: '#gx', start: 'top 85%' } });
+
+    /* Statement: word-by-word scrub */
+    if (window.SplitText) {
+      var st = new SplitText('#statement', { type: 'words', wordsClass: 'w' });
+      gsap.to(st.words, { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: '#statement', start: 'top 80%', end: 'bottom 45%', scrub: true } });
+    }
+
+    /* Marquee with scroll velocity */
+    var mq = gsap.to('.mq-track', { xPercent: -50, ease: 'none', duration: 28, repeat: -1 });
+    ScrollTrigger.create({
+      trigger: '.marquee', start: 'top bottom', end: 'bottom top',
+      onUpdate: function (self) {
+        var v = gsap.utils.clamp(-6, 6, self.getVelocity() / 300);
+        gsap.to(mq, { timeScale: (self.direction === -1 ? -1 : 1) * (1 + Math.abs(v)), duration: .3, overwrite: true });
+        gsap.to(mq, { timeScale: self.direction === -1 ? -1 : 1, duration: 1.2, delay: .3, overwrite: false });
+      }
+    });
+
+    /* Process: horizontal pinned scroll on desktop */
+    var track = $('#p-track');
+    if (c.desktop) {
+      var dist = function () { return Math.max(0, track.scrollWidth - window.innerWidth); };
+      var hz = gsap.to(track, { x: function () { return -dist(); }, ease: 'none',
+        scrollTrigger: { trigger: '#proces', start: 'top top', end: function () { return '+=' + dist(); }, pin: true, scrub: 1, invalidateOnRefresh: true, anticipatePin: 1 } });
+      $$('.p-card', track).forEach(function (card) {
+        gsap.from($('.pn', card), { yPercent: 60, opacity: 0, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: card, containerAnimation: hz, start: 'left 85%' } });
+      });
+    } else {
+      gsap.from('.p-card', { y: 40, opacity: 0, duration: .9, stagger: .1, ease: 'power3.out', scrollTrigger: { trigger: track, start: 'top 85%' } });
+    }
+
+    /* Split headings w/ data-split (footer word) */
+    var fw = $('.ft-word');
+    if (window.SplitText) {
+      var fs = new SplitText(fw, { type: 'chars' });
+      gsap.from(fs.chars, { yPercent: 100, opacity: 0, duration: 1.1, stagger: .04, ease: 'power4.out', scrollTrigger: { trigger: fw, start: 'top 95%' } });
+    }
+
+    return function () { mq && mq.kill(); };
+  });
+
+  window.addEventListener('load', function () { ScrollTrigger.refresh(); });
+})();
+</script>
+</body>
+</html>
